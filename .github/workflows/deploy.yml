@@ -23,14 +23,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Stage website files
+        run: |
+          mkdir -p "${RUNNER_TEMP}/site"
+          git archive HEAD | tar -x --exclude=.github -C "${RUNNER_TEMP}/site"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ runner.temp }}/site
       - id: deployment
         uses: actions/deploy-pages@v4
