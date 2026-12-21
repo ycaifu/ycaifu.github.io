@@ -25,6 +25,8 @@ I’m an engineer working in Virtual Design and Construction (VDC). I’m intere
 
 I’ve spent nearly a decade in construction, starting with a foodservice contractor, then moving to an electrical contractor, and now working for a general contractor. Along the way, I’ve built BIM models and produced installation drawings, helped resolve clashes through model coordination, pulled data from models for prefabrication, and supported project engineering in the field. That experience shapes what I look for in the VDC tools I work on today. I want them to fit the way people actually work on a jobsite.
 
+![A person in a high-visibility vest walks through a corridor under construction.](/media/about/construction-site.webp)
+
 I earned my undergraduate degree in mechanical engineering with a minor in industrial design, then pursued graduate studies in interior architecture and computational design. Studying mechanical engineering taught me to work through practical constraints. My minor in industrial design gave me a foundation in designing physical products, and studying interior architecture made me think more about the spaces people use them in.
 
 Studying computational design changed how I made things and how I thought about the path from design to construction. I went from building 3D models by hand and making physical prototypes to using code to explore forms and generate the fabrication data a robotic arm needed to make them. That process made me pay closer attention to how information moves from one step to the next, and what the people or machines doing the work need from it.
