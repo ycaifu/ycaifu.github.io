@@ -29,6 +29,8 @@ I earned my undergraduate degree in mechanical engineering with a minor in indus
 
 Studying computational design changed how I made things and how I thought about the path from design to construction. I went from building 3D models by hand and making physical prototypes to using code to explore forms and generate the fabrication data a robotic arm needed to make them. That process made me pay closer attention to how information moves from one step to the next, and what the people or machines doing the work need from it.
 
+![Ying beside a robotic arm, sitting on a stacked timber prototype in a fabrication workshop.](/media/about/robotic-fabrication.webp)
+
 What keeps me interested in VDC is how much it can improve the day-to-day work on a construction project. I’m especially interested in using software and automation to reduce repetitive work and catch errors earlier. I’d like to contribute to research and projects that explore how 10D BIM can support construction industrialization.
 
 ## Outside of Work
