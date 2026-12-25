@@ -1,34 +1,61 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check source access configuration
+        env:
+          SOURCE_TOKEN: ${{ secrets.PORTFOLIO_SOURCE_TOKEN }}
+        run: |
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo "::error::Set the PORTFOLIO_SOURCE_TOKEN repository secret before deploying."
+            exit 1
+          fi
+      - name: Check out private source
+        uses: actions/checkout@v4
+        with:
+          repository: ycaifu/portfolio-source
+          ref: main
+          token: ${{ secrets.PORTFOLIO_SOURCE_TOKEN }}
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - run: npm ci
+        working-directory: source
+      - run: npm run lint
+        working-directory: source
+      - run: npm run build
+        working-directory: source
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: source/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - uses: actions/checkout@v4
-      - name: Stage website files
-        run: |
-          mkdir -p "${RUNNER_TEMP}/site"
-          git archive HEAD | tar -x --exclude=.github -C "${RUNNER_TEMP}/site"
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/site
       - id: deployment
         uses: actions/deploy-pages@v4
